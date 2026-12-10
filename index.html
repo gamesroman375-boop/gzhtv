@@ -5,76 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>GZHTV.org — Generals: Zero Hour Esports Portal</title>
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
-<style>
-:root{--bg:#1b1f23;--pnl:#252a30;--hov:#2f353d;--acc:#3b82f6;--gld:#eab308;--txt:#e2e8f0;--mut:#94a3b8;--brd:#333942}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:var(--bg);color:var(--txt);font-size:14px}
-header{background:#14171a;border-bottom:2px solid var(--acc);padding:0 20px;height:55px;display:flex;align-items:center;justify-content:space-between}
-.hl{display:flex;align-items:center}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#fff;cursor:pointer}
-.logo img{width:32px;height:32px;border-radius:4px;object-fit:cover}
-.logo span{color:var(--acc)}
-nav a{color:var(--txt);margin-left:20px;font-weight:600;cursor:pointer}
-nav a:hover{color:var(--acc)}
-.soc{display:flex;gap:10px}
-.sb{padding:6px 12px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;text-decoration:none}
-.tg{background:#229ED9}.ds{background:#5865F2}
-.wrap{max-width:1200px;margin:20px auto;padding:0 15px}
-.g3{display:grid;grid-template-columns:260px 1fr 280px;gap:15px}
-@media(max-width:900px){.g3{grid-template-columns:1fr}nav{display:none}}
-.pnl{background:var(--pnl);border:1px solid var(--brd);border-radius:4px;margin-bottom:15px;overflow:hidden}
-.ph{background:#1e2328;padding:10px 12px;font-weight:700;text-transform:uppercase;font-size:12px;color:var(--mut);border-bottom:1px solid var(--brd)}
-.ri{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--brd)}.ri:last-child{border-bottom:none}
-.clk{cursor:pointer;transition:.15s}.clk:hover{background:var(--hov);color:var(--acc)}
-.pl{display:flex;align-items:center;gap:8px}
-.rn{color:var(--gld);font-weight:700;min-width:24px}
-.flg{width:18px;height:12px;border-radius:2px;border:1px solid #475569;flex-shrink:0}
-.pts{color:var(--mut);font-size:12px;font-weight:600}
-.nf{background:linear-gradient(135deg,#1e293b,#0f172a);padding:25px 20px;border-bottom:1px solid var(--brd)}
-.nt{background:#10b981;color:#fff;font-size:11px;padding:3px 7px;border-radius:2px;font-weight:700}
-.nf h2{margin:10px 0 6px;font-size:22px;color:#fff}
-.np{padding:14px 15px;border-bottom:1px solid var(--brd)}.np:last-child{border-bottom:none}
-.ntp{display:flex;justify-content:space-between;margin-bottom:6px}
-.mi{padding:10px 12px;border-bottom:1px solid var(--brd)}.mi:last-child{border-bottom:none}
-.mm{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:6px}
-.mt{display:flex;justify-content:space-between;font-weight:600;margin-bottom:2px}
-.win{color:#22c55e;font-weight:700}.los{color:var(--mut)}
-#pv,#rv{display:none}
-.bb{background:#2f353d;color:#fff;border:1px solid var(--brd);padding:7px 14px;border-radius:4px;cursor:pointer;font-weight:600;margin-bottom:15px}
-.bb:hover{background:var(--acc)}
-.hh{display:flex;gap:24px;background:linear-gradient(180deg,#2c333c,#1e2328);padding:20px 24px 0;border-bottom:1px solid var(--brd);align-items:flex-end;flex-wrap:wrap}
-.hi{flex:1;padding-bottom:20px;min-width:240px}
-.hn{font-size:32px;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px}
-.hs{color:var(--mut);margin:4px 0 14px;font-size:13px}
-.ir{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--brd);font-size:13px}
-.tr{padding:12px 24px;background:#191d22;border-bottom:1px solid var(--brd);color:var(--mut);font-size:12px}
-.hst{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px}
-.sbx{background:#1b1f23;border:1px solid var(--brd);border-radius:4px;padding:14px;text-align:center}
-.snm{font-size:24px;font-weight:800;color:#fff}
-.snl{font-size:11px;color:var(--mut);text-transform:uppercase;margin-top:4px}
-.rmeta{display:flex;gap:14px;font-size:12px;color:var(--mut)}
-.rmeta b{color:#fff}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
 <div class="hl">
-<div class="logo" data-tab="hv"><img src="favicon.jpg" alt="">GZH<span>TV</span>.org</div>
-<nav><a data-tab="hv">News</a><a data-tab="hv">Matches</a><a data-tab="hv">Results</a><a data-tab="rv">Ranking</a></nav>
+<a href="index.html" class="logo"><img src="favicon.jpg" alt="">GZH<span>TV</span>.org</a>
+<nav><a href="index.html">News</a><a href="index.html#matches">Matches</a><a href="index.html#results">Results</a><a href="ranking.html">Ranking</a></nav>
 </div>
 <div class="soc"><a href="#" class="sb tg">Telegram</a><a href="#" class="sb ds">Discord</a></div>
 </header>
 
 <div class="wrap">
-<div class="g3" id="hv">
+<div class="g3">
 <aside>
 <div class="pnl">
-<div class="ph" style="display:flex;justify-content:space-between"><span>🏆 Top 5 Players</span><span class="clk" data-tab="rv" style="color:var(--acc);font-size:11px">Full list →</span></div>
-<div class="ri clk" data-player="at0m"><div class="pl"><span class="rn">#1</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
-<div class="ri clk" data-player="loki4"><div class="pl"><span class="rn">#2</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
-<div class="ri clk" data-player="AHOTIK"><div class="pl"><span class="rn">#3</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></div>
-<div class="ri clk" data-player="w1sp"><div class="pl"><span class="rn">#4</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>w1sp</strong></div></div>
-<div class="ri clk" data-player="ALTf4"><div class="pl"><span class="rn">#5</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>ALTf4</strong></div></div>
+<div class="ph" style="display:flex;justify-content:space-between"><span>🏆 Top 5 Players</span><a href="ranking.html" style="color:var(--acc);font-size:11px">Full list →</a></div>
+<a href="at0m.html" class="ri clk"><div class="pl"><span class="rn">#1</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></a>
+<a href="loki4.html" class="ri clk"><div class="pl"><span class="rn">#2</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></a>
+<a href="ahotik.html" class="ri clk"><div class="pl"><span class="rn">#3</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></a>
+<a href="w1sp.html" class="ri clk"><div class="pl"><span class="rn">#4</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>w1sp</strong></div></a>
+<a href="altf4.html" class="ri clk"><div class="pl"><span class="rn">#5</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>ALTf4</strong></div></a>
 </div>
 <div class="pnl"><div class="ph">📅 Events</div><div class="ri"><span>GZH Starter League Season 1</span><span class="pts">Prize: 100 RUB</span></div></div>
 </aside>
@@ -89,27 +40,10 @@ nav a:hover{color:var(--acc)}
 </main>
 
 <aside>
-<div class="pnl"><div class="ph">⚔️ Upcoming Matches</div><div class="mi"><div class="mm"><span>Soon</span><span>Starter League S1</span></div><div class="mt clk" data-player="AHOTIK"><span>AHOTIK</span><span>-</span></div><div class="mt clk" data-player="ALTf4"><span>ALTf4</span><span>-</span></div></div></div>
-<div class="pnl"><div class="ph">📊 Recent Results</div><div class="mi"><div class="mm"><span>Finished</span><span>Starter League S1</span></div><div class="mt clk" data-player="at0m"><span>at0m</span><span class="win">5</span></div><div class="mt clk" data-player="w1sp"><span>w1sp</span><span class="los">1</span></div></div></div>
+<div class="pnl" id="matches"><div class="ph">⚔️ Upcoming Matches</div><div class="mi"><div class="mm"><span>Soon</span><span>Starter League S1</span></div><a href="ahotik.html" class="mt clk"><span>AHOTIK</span><span>-</span></a><a href="altf4.html" class="mt clk"><span>ALTf4</span><span>-</span></a></div></div>
+<div class="pnl" id="results"><div class="ph">📊 Recent Results</div><div class="mi"><div class="mm"><span>Finished</span><span>Starter League S1</span></div><a href="at0m.html" class="mt clk"><span>at0m</span><span class="win">5</span></a><a href="w1sp.html" class="mt clk"><span>w1sp</span><span class="los">1</span></a></div></div>
 </aside>
 </div>
-
-<div id="rv">
-<button class="bb" data-tab="hv">← Back to home</button>
-<div class="pnl">
-<div class="ph">🏆 Full Player Ranking — GZHTV.org</div>
-<div class="ri clk" data-player="at0m"><div class="pl"><span class="rn">#1</span><strong>at0m</strong></div><div class="rmeta"><span>Rating: <b>5</b></span><span>Winrate: <b>100%</b></span><span>Points: <b style="color:var(--gld)">10 pts</b></span></div></div>
-<div class="ri clk" data-player="loki4"><div class="pl"><span class="rn">#2</span><strong>loki4</strong></div><div class="rmeta"><span>Rating: <b>0</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
-<div class="ri clk" data-player="AHOTIK"><div class="pl"><span class="rn">#3</span><strong>AHOTIK</strong></div><div class="rmeta"><span>Rating: <b>0</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
-<div class="ri clk" data-player="w1sp"><div class="pl"><span class="rn">#4</span><strong>w1sp</strong></div><div class="rmeta"><span>Rating: <b>1</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
-<div class="ri clk" data-player="ALTf4"><div class="pl"><span class="rn">#5</span><strong>ALTf4</strong></div><div class="rmeta"><span>Rating: <b>0</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
-<div class="ri clk" data-player="milan83"><div class="pl"><span class="rn">#6</span><strong>milan83</strong></div><div class="rmeta"><span>Rating: <b>0</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
 </div>
-</div>
-
-<div id="pv">
-<button class="bb" data-tab="hv">← Back to home</button>
-<div class="pnl">
-<div class="hh">
-<svg viewBox="0 0 200 210" width="160" height="175"><circle cx="100" cy="62" r="36" fill="#0d1013"/><path d="M28 210 C28 148, 60 116, 100 116 C140 116, 172 148, 172 210 Z" fill="#0d1013"/></svg>
-<div class="hi">
+</body>
+</html>
