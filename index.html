@@ -2,158 +2,126 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>GZHTV.org — Портал киберспорта Generals: Zero Hour</title>
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
 <style>
-:root{--bg:#1b1f23;--panel:#252a30;--hover:#2f353d;--acc:#3b82f6;--gold:#eab308;--txt:#e2e8f0;--mut:#94a3b8;--brd:#333942}
+:root{--bg:#1b1f23;--pnl:#252a30;--hov:#2f353d;--acc:#3b82f6;--gld:#eab308;--txt:#e2e8f0;--mut:#94a3b8;--brd:#333942}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:var(--bg);color:var(--txt);font-size:14px}
 header{background:#14171a;border-bottom:2px solid var(--acc);padding:0 20px;height:55px;display:flex;align-items:center;justify-content:space-between}
-.h-left{display:flex;align-items:center}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#fff;text-decoration:none;cursor:pointer}
+.hl{display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#fff;cursor:pointer}
 .logo img{width:32px;height:32px;border-radius:4px;object-fit:cover}
 .logo span{color:var(--acc)}
-nav a{color:var(--txt);text-decoration:none;margin-left:20px;font-weight:600;cursor:pointer}
+nav a{color:var(--txt);margin-left:20px;font-weight:600;cursor:pointer}
 nav a:hover{color:var(--acc)}
-.socials{display:flex;gap:10px}
-.s-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;text-decoration:none}
+.soc{display:flex;gap:10px}
+.sb{padding:6px 12px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;text-decoration:none}
 .tg{background:#229ED9}.ds{background:#5865F2}
 .wrap{max-width:1200px;margin:20px auto;padding:0 15px}
-.grid3{display:grid;grid-template-columns:260px 1fr 280px;gap:15px}
-@media(max-width:900px){.grid3{grid-template-columns:1fr}nav{display:none}}
-.panel{background:var(--panel);border:1px solid var(--brd);border-radius:4px;margin-bottom:15px;overflow:hidden}
-.p-head{background:#1e2328;padding:10px 12px;font-weight:700;text-transform:uppercase;font-size:12px;color:var(--mut);border-bottom:1px solid var(--brd)}
-.r-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--brd)}.r-item:last-child{border-bottom:none}
-.clk{cursor:pointer;transition:.15s}.clk:hover{background:var(--hover);color:var(--acc)}
-.p-left{display:flex;align-items:center;gap:8px}
-.r-num{color:var(--gold);font-weight:700;min-width:24px}
-.flag{width:18px;height:12px;border-radius:2px;border:1px solid #475569;flex-shrink:0}
+.g3{display:grid;grid-template-columns:260px 1fr 280px;gap:15px}
+@media(max-width:900px){.g3{grid-template-columns:1fr}nav{display:none}}
+.pnl{background:var(--pnl);border:1px solid var(--brd);border-radius:4px;margin-bottom:15px;overflow:hidden}
+.ph{background:#1e2328;padding:10px 12px;font-weight:700;text-transform:uppercase;font-size:12px;color:var(--mut);border-bottom:1px solid var(--brd)}
+.ri{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--brd)}.ri:last-child{border-bottom:none}
+.clk{cursor:pointer;transition:.15s}.clk:hover{background:var(--hov);color:var(--acc)}
+.pl{display:flex;align-items:center;gap:8px}
+.rn{color:var(--gld);font-weight:700;min-width:24px}
+.flg{width:18px;height:12px;border-radius:2px;border:1px solid #475569;flex-shrink:0}
 .pts{color:var(--mut);font-size:12px;font-weight:600}
-.n-feat{background:linear-gradient(135deg,#1e293b,#0f172a);padding:25px 20px;border-bottom:1px solid var(--brd)}
-.n-tag{background:#10b981;color:#fff;font-size:11px;padding:3px 7px;border-radius:2px;font-weight:700}
-.n-feat h2{margin:10px 0 6px;font-size:22px;color:#fff}
-.n-post{padding:14px 15px;border-bottom:1px solid var(--brd)}.n-post:last-child{border-bottom:none}.n-post:hover{background:var(--hover)}
-.n-top{display:flex;justify-content:space-between;margin-bottom:6px}
-.n-title{font-weight:700;color:#fff}.n-text{line-height:1.45;font-size:13px}.n-date{color:var(--mut);font-size:12px}
-.m-item{padding:10px 12px;border-bottom:1px solid var(--brd)}.m-item:last-child{border-bottom:none}
-.m-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:6px}
-.m-team{display:flex;justify-content:space-between;font-weight:600;margin-bottom:2px}
-.win{color:#22c55e;font-weight:700}.lose{color:var(--mut)}
-#profileView,#rankingView{display:none}
-.back-btn{background:#2f353d;color:#fff;border:1px solid var(--brd);padding:7px 14px;border-radius:4px;cursor:pointer;font-weight:600;margin-bottom:15px}
-.back-btn:hover{background:var(--acc)}
-.hltv-hero{display:flex;gap:24px;background:linear-gradient(180deg,#2c333c,#1e2328);padding:20px 24px 0;border-bottom:1px solid var(--brd);align-items:flex-end;flex-wrap:wrap}
-.silhouette{width:170px;height:185px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center}
-.hero-info{flex:1;padding-bottom:20px;min-width:240px}
-.hero-nick{font-size:32px;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px}
-.hero-sub{color:var(--mut);margin:4px 0 14px;font-size:13px}
-.info-rows{border-top:1px solid var(--brd)}
-.i-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--brd);font-size:13px}
-.i-lbl{color:var(--mut);font-weight:600}.i-val{color:#fff;font-weight:700}
-.trophies{display:flex;gap:8px;padding:12px 24px;background:#191d22;border-bottom:1px solid var(--brd);align-items:center}
-.no-trophy{color:var(--mut);font-size:12px}
-.hltv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px}
-@media(max-width:600px){.hltv-stats{grid-template-columns:1fr}}
-.st-box{background:#1b1f23;border:1px solid var(--brd);border-radius:4px;padding:14px;text-align:center}
-.st-num{font-size:24px;font-weight:800;color:#fff}.st-num.green{color:#22c55e}
-.st-name{font-size:11px;color:var(--mut);text-transform:uppercase;margin-top:4px;letter-spacing:.5px}
-.rank-meta{display:flex;gap:16px;font-size:12px;color:var(--mut)}
+.nf{background:linear-gradient(135deg,#1e293b,#0f172a);padding:25px 20px;border-bottom:1px solid var(--brd)}
+.nt{background:#10b981;color:#fff;font-size:11px;padding:3px 7px;border-radius:2px;font-weight:700}
+.nf h2{margin:10px 0 6px;font-size:22px;color:#fff}
+.np{padding:14px 15px;border-bottom:1px solid var(--brd)}.np:last-child{border-bottom:none}
+.ntp{display:flex;justify-content:space-between;margin-bottom:6px}
+.mi{padding:10px 12px;border-bottom:1px solid var(--brd)}.mi:last-child{border-bottom:none}
+.mm{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:6px}
+.mt{display:flex;justify-content:space-between;font-weight:600;margin-bottom:2px}
+.win{color:#22c55e;font-weight:700}.los{color:var(--mut)}
+#pv,#rv{display:none}
+.bb{background:#2f353d;color:#fff;border:1px solid var(--brd);padding:7px 14px;border-radius:4px;cursor:pointer;font-weight:600;margin-bottom:15px}
+.bb:hover{background:var(--acc)}
+.hh{display:flex;gap:24px;background:linear-gradient(180deg,#2c333c,#1e2328);padding:20px 24px 0;border-bottom:1px solid var(--brd);align-items:flex-end;flex-wrap:wrap}
+.hi{flex:1;padding-bottom:20px;min-width:240px}
+.hn{font-size:32px;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px}
+.hs{color:var(--mut);margin:4px 0 14px;font-size:13px}
+.ir{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--brd);font-size:13px}
+.tr{padding:12px 24px;background:#191d22;border-bottom:1px solid var(--brd);color:var(--mut);font-size:12px}
+.hst{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px}
+.sbx{background:#1b1f23;border:1px solid var(--brd);border-radius:4px;padding:14px;text-align:center}
+.snm{font-size:24px;font-weight:800;color:#fff}
+.snl{font-size:11px;color:var(--mut);text-transform:uppercase;margin-top:4px}
 </style>
 </head>
 <body>
 <header>
-<div class="h-left">
-<a class="logo" onclick="showTab('homeView')"><img src="favicon.jpg" alt="GZHTV">GZH<span>TV</span>.org</a>
-<nav>
-<a onclick="showTab('homeView')">Новости</a>
-<a onclick="showTab('homeView')">Матчи</a>
-<a onclick="showTab('homeView')">Результаты</a>
-<a onclick="showTab('rankingView')">Рейтинг</a>
-</nav>
+<div class="hl">
+<div class="logo" onclick="tab('hv')"><img src="favicon.jpg" alt="">GZH<span>TV</span>.org</div>
+<nav><a onclick="tab('hv')">Новости</a><a onclick="tab('hv')">Матчи</a><a onclick="tab('hv')">Результаты</a><a onclick="tab('rv')">Рейтинг</a></nav>
 </div>
-<div class="socials">
-<a href="#" class="s-btn tg">Telegram</a>
-<a href="#" class="s-btn ds">Discord</a>
-</div>
+<div class="soc"><a href="#" class="sb tg">Telegram</a><a href="#" class="sb ds">Discord</a></div>
 </header>
 
 <div class="wrap">
-<!-- ГЛАВНАЯ СТРАНИЦА -->
-<div class="grid3" id="homeView">
+<div class="g3" id="hv">
 <aside>
-<div class="panel">
-<div class="p-head" style="display:flex;justify-content:space-between"><span>🏆 Топ-5 игроков</span><span class="clk" onclick="showTab('rankingView')" style="color:var(--acc);font-size:11px">Весь список →</span></div>
-<div class="r-item clk" onclick="openP('at0m')"><div class="p-left"><span class="r-num">#1</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
-<div class="r-item clk" onclick="openP('loki4')"><div class="p-left"><span class="r-num">#2</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
-<div class="r-item clk" onclick="openP('AHOTIK')"><div class="p-left"><span class="r-num">#3</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></div>
-<div class="r-item clk" onclick="openP('w1sp')"><div class="p-left"><span class="r-num">#4</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>w1sp</strong></div></div>
-<div class="r-item clk" onclick="openP('ALTf4')"><div class="p-left"><span class="r-num">#5</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>ALTf4</strong></div></div>
+<div class="pnl">
+<div class="ph" style="display:flex;justify-content:space-between"><span>🏆 Топ-5 игроков</span><span class="clk" onclick="tab('rv')" style="color:var(--acc);font-size:11px">Весь список →</span></div>
+<div class="ri clk" onclick="op('at0m')"><div class="pl"><span class="rn">#1</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
+<div class="ri clk" onclick="op('loki4')"><div class="pl"><span class="rn">#2</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
+<div class="ri clk" onclick="op('AHOTIK')"><div class="pl"><span class="rn">#3</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></div>
+<div class="ri clk" onclick="op('w1sp')"><div class="pl"><span class="rn">#4</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>w1sp</strong></div></div>
+<div class="ri clk" onclick="op('ALTf4')"><div class="pl"><span class="rn">#5</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>ALTf4</strong></div></div>
 </div>
-<div class="panel">
-<div class="p-head">📅 Турниры</div>
-<div class="r-item"><span>GZH Starter League Season 1</span><span class="n-date">Приз: 100 руб.</span></div>
-</div>
+<div class="pnl"><div class="ph">📅 Турниры</div><div class="ri"><span>GZH Starter League Season 1</span><span class="pts">Приз: 100 руб.</span></div></div>
 </aside>
 
 <main>
-<div class="panel">
-<div class="n-feat">
-<span class="n-tag">LIVE EVENT</span>
-<h2>GZH Starter League Season 1 start!</h2>
-<p style="color:var(--mut)">Command & Conquer: Generals Zero Hour • Призовой фонд: 100 руб.</p>
-</div>
-<div class="p-head">Последние новости</div>
-<div class="n-post">
-<div class="n-top"><span class="n-title">Match Result: at0m vs w1sp</span><span class="n-date">6 декабря</span></div>
-<p class="n-text">The first match of the GZH Starter League ended in a victory for at0m! w1sp managed to take one map and put up a decent performance, but in the end, at0m proved to be the stronger player!</p>
-</div>
-<div class="n-post">
-<div class="n-top"><span class="n-title">GZH Starter League season 1</span><span class="n-date">6 декабря</span></div>
-<p class="n-text">It’s beginning! Four players will compete for the championship and for second place in the player rankings!</p>
-</div>
+<div class="pnl">
+<div class="nf"><span class="nt">LIVE EVENT</span><h2>GZH Starter League Season 1 start!</h2><p style="color:var(--mut)">Command & Conquer: Generals Zero Hour • Призовой фонд: 100 руб.</p></div>
+<div class="ph">Последние новости</div>
+<div class="np"><div class="ntp"><strong>Match Result: at0m vs w1sp</strong><span class="pts">6 декабря</span></div><p style="font-size:13px;line-height:1.45">The first match of the GZH Starter League ended in a victory for at0m! w1sp managed to take one map and put up a decent performance, but in the end, at0m proved to be the stronger player!</p></div>
+<div class="np"><div class="ntp"><strong>GZH Starter League season 1</strong><span class="pts">6 декабря</span></div><p style="font-size:13px;line-height:1.45">It’s beginning! Four players will compete for the championship and for second place in the player rankings!</p></div>
 </div>
 </main>
 
 <aside>
-<div class="panel">
-<div class="p-head">⚔️ Предстоящие матчи</div>
-<div class="m-item">
-<div class="m-meta"><span>Скоро</span><span>Starter League S1</span></div>
-<div class="m-team clk" onclick="openP('AHOTIK')"><span>AHOTIK</span><span>-</span></div>
-<div class="m-team clk" onclick="openP('ALTf4')"><span>ALTf4</span><span>-</span></div>
-</div>
-</div>
-<div class="panel">
-<div class="p-head">📊 Завершённые матчи</div>
-<div class="m-item">
-<div class="m-meta"><span>Завершен</span><span>Starter League S1</span></div>
-<div class="m-team clk" onclick="openP('at0m')"><span>at0m</span><span class="win">5</span></div>
-<div class="m-team clk" onclick="openP('w1sp')"><span>w1sp</span><span class="lose">1</span></div>
-</div>
-</div>
+<div class="pnl"><div class="ph">⚔️ Предстоящие матчи</div><div class="mi"><div class="mm"><span>Скоро</span><span>Starter League S1</span></div><div class="mt clk" onclick="op('AHOTIK')"><span>AHOTIK</span><span>-</span></div><div class="mt clk" onclick="op('ALTf4')"><span>ALTf4</span><span>-</span></div></div></div>
+<div class="pnl"><div class="ph">📊 Завершённые матчи</div><div class="mi"><div class="mm"><span>Завершен</span><span>Starter League S1</span></div><div class="mt clk" onclick="op('at0m')"><span>at0m</span><span class="win">5</span></div><div class="mt clk" onclick="op('w1sp')"><span>w1sp</span><span class="los">1</span></div></div></div>
 </aside>
 </div>
 
-<!-- ПОЛНЫЙ РЕЙТИНГ ИГРОКОВ -->
-<div id="rankingView">
-<button class="back-btn" onclick="showTab('homeView')">← Назад на главную</button>
-<div class="panel">
-<div class="p-head">🏆 Полный рейтинг игроков GZHTV.org</div>
-<div id="fullRankList"></div>
+<div id="rv"><button class="bb" onclick="tab('hv')">← Назад на главную</button><div class="pnl"><div class="ph">🏆 Полный рейтинг игроков GZHTV.org</div><div id="frl"></div></div></div>
+
+<div id="pv">
+<button class="bb" onclick="tab('hv')">← Назад на главную</button>
+<div class="pnl">
+<div class="hh">
+<svg viewBox="0 0 200 210" width="160" height="175"><circle cx="100" cy="62" r="36" fill="#0d1013"/><path d="M28 210 C28 148, 60 116, 100 116 C140 116, 172 148, 172 210 Z" fill="#0d1013"/></svg>
+<div class="hi">
+<div class="hn"><svg style="width:26px;height:18px;border-radius:2px" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span id="pn"></span></div>
+<div class="hs">Россия • Command & Conquer: Generals Zero Hour</div>
+<div class="ir"><span style="color:var(--mut)">Мировой рейтинг (GZH)</span><strong id="pr"></strong></div>
+<div class="ir"><span style="color:var(--mut)">Рейтинговые очки</span><strong id="pp"></strong></div>
+<div class="ir"><span style="color:var(--mut)">Любимый генерал</span><strong id="pg"></strong></div>
+</div>
+</div>
+<div class="tr">🏆 Трофеев: 0</div>
+<div class="hst">
+<div class="sbx"><div class="snm" id="prt"></div><div class="snl">Рейтинг</div></div>
+<div class="sbx"><div class="snm" id="pw"></div><div class="snl">Винрейт</div></div>
+<div class="sbx"><div class="snm" id="pm"></div><div class="snl">Матчи</div></div>
+</div>
+<div class="ph">📋 История и расписание матчей</div>
+<div id="phist"></div>
+</div>
 </div>
 </div>
 
-<!-- СТРАНИЦА ПРОФИЛЯ В СТИЛЕ HLTV -->
-<div id="profileView">
-<button class="back-btn" onclick="showTab('homeView')">← Назад на главную</button>
-<div class="panel">
-<div class="hltv-hero">
-<div class="silhouette">
-<svg viewBox="0 0 200 210" width="170" height="185">
-<defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#111417"/><stop offset="100%" stop-color="#090b0d"/></linearGradient></defs>
-<circle cx="100" cy="62" r="36" fill="url(#sil)"/>
-<path d="M28 210 C28 148, 60 116, 100 116 C140 116, 172 148, 172 210 Z" fill="url(#sil)"/>
-</svg>
-</div>
-<div class="hero-info">
+<script>
+const ord=['at0m','loki4','AHOTIK','w1sp','ALTf4','milan83'];
+const db={
+at0m:{r:'#1',p:'10 pts',g:'Random',rt:'5',w:'100%',m:'1 (1 / 0)',h:[{s:'W',o:'w1sp',sc:'5 : 1',e:'GZH Starter League Season 1'}]},
+loki4:{r:'#2',p:'0 pts',g:'Random',rt:'0',w:'0%',m:'0',h:[]},
+AHOTIK:{r:'#3',p:'0 pts',g:'Random',rt:'0',w:'0%',m:'0',h:[{s:'U',o:'ALTf4',sc:'Скоро',e:'GZH Starter League Season 1'}]},
