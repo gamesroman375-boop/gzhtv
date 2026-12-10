@@ -24,10 +24,10 @@ nav a:hover{color:var(--acc)}
 @media(max-width:900px){.grid3{grid-template-columns:1fr}nav{display:none}}
 .panel{background:var(--panel);border:1px solid var(--brd);border-radius:4px;margin-bottom:15px;overflow:hidden}
 .p-head{background:#1e2328;padding:10px 12px;font-weight:700;text-transform:uppercase;font-size:12px;color:var(--mut);border-bottom:1px solid var(--brd)}
-.r-item{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--brd)}.r-item:last-child{border-bottom:none}
+.r-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--brd)}.r-item:last-child{border-bottom:none}
 .clk{cursor:pointer;transition:.15s}.clk:hover{background:var(--hover);color:var(--acc)}
-.p-left{display:flex;align-items:center;gap:7px}
-.r-num{color:var(--gold);font-weight:700;min-width:22px}
+.p-left{display:flex;align-items:center;gap:8px}
+.r-num{color:var(--gold);font-weight:700;min-width:24px}
 .flag{width:18px;height:12px;border-radius:2px;border:1px solid #475569;flex-shrink:0}
 .pts{color:var(--mut);font-size:12px;font-weight:600}
 .n-feat{background:linear-gradient(135deg,#1e293b,#0f172a);padding:25px 20px;border-bottom:1px solid var(--brd)}
@@ -40,8 +40,7 @@ nav a:hover{color:var(--acc)}
 .m-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:6px}
 .m-team{display:flex;justify-content:space-between;font-weight:600;margin-bottom:2px}
 .win{color:#22c55e;font-weight:700}.lose{color:var(--mut)}
-/* HLTV Профиль */
-#profileView{display:none}
+#profileView,#rankingView{display:none}
 .back-btn{background:#2f353d;color:#fff;border:1px solid var(--brd);padding:7px 14px;border-radius:4px;cursor:pointer;font-weight:600;margin-bottom:15px}
 .back-btn:hover{background:var(--acc)}
 .hltv-hero{display:flex;gap:24px;background:linear-gradient(180deg,#2c333c,#1e2328);padding:20px 24px 0;border-bottom:1px solid var(--brd);align-items:flex-end;flex-wrap:wrap}
@@ -52,21 +51,26 @@ nav a:hover{color:var(--acc)}
 .info-rows{border-top:1px solid var(--brd)}
 .i-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--brd);font-size:13px}
 .i-lbl{color:var(--mut);font-weight:600}.i-val{color:#fff;font-weight:700}
-.trophies{display:flex;gap:8px;padding:12px 24px;background:#191d22;border-bottom:1px solid var(--brd);align-items:center;flex-wrap:wrap}
-.trophy-badge{background:#252a30;border:1px solid var(--gold);color:var(--gold);padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700}
+.trophies{display:flex;gap:8px;padding:12px 24px;background:#191d22;border-bottom:1px solid var(--brd);align-items:center}
 .no-trophy{color:var(--mut);font-size:12px}
-.hltv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px}
-@media(max-width:700px){.hltv-stats{grid-template-columns:1fr 1fr}}
+.hltv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px}
+@media(max-width:600px){.hltv-stats{grid-template-columns:1fr}}
 .st-box{background:#1b1f23;border:1px solid var(--brd);border-radius:4px;padding:14px;text-align:center}
 .st-num{font-size:24px;font-weight:800;color:#fff}.st-num.green{color:#22c55e}
 .st-name{font-size:11px;color:var(--mut);text-transform:uppercase;margin-top:4px;letter-spacing:.5px}
+.rank-meta{display:flex;gap:16px;font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
 <header>
 <div class="h-left">
-<a class="logo" onclick="goHome()"><img src="favicon.jpg" alt="GZHTV">GZH<span>TV</span>.org</a>
-<nav><a onclick="goHome()">Новости</a><a onclick="goHome()">Матчи</a><a onclick="goHome()">Результаты</a><a onclick="goHome()">Рейтинг</a></nav>
+<a class="logo" onclick="showTab('homeView')"><img src="favicon.jpg" alt="GZHTV">GZH<span>TV</span>.org</a>
+<nav>
+<a onclick="showTab('homeView')">Новости</a>
+<a onclick="showTab('homeView')">Матчи</a>
+<a onclick="showTab('homeView')">Результаты</a>
+<a onclick="showTab('rankingView')">Рейтинг</a>
+</nav>
 </div>
 <div class="socials">
 <a href="#" class="s-btn tg">Telegram</a>
@@ -79,7 +83,7 @@ nav a:hover{color:var(--acc)}
 <div class="grid3" id="homeView">
 <aside>
 <div class="panel">
-<div class="p-head">🏆 Топ-5 игроков</div>
+<div class="p-head" style="display:flex;justify-content:space-between"><span>🏆 Топ-5 игроков</span><span class="clk" onclick="showTab('rankingView')" style="color:var(--acc);font-size:11px">Весь список →</span></div>
 <div class="r-item clk" onclick="openP('at0m')"><div class="p-left"><span class="r-num">#1</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
 <div class="r-item clk" onclick="openP('loki4')"><div class="p-left"><span class="r-num">#2</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
 <div class="r-item clk" onclick="openP('AHOTIK')"><div class="p-left"><span class="r-num">#3</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></div>
@@ -131,12 +135,20 @@ nav a:hover{color:var(--acc)}
 </aside>
 </div>
 
+<!-- ПОЛНЫЙ РЕЙТИНГ ИГРОКОВ -->
+<div id="rankingView">
+<button class="back-btn" onclick="showTab('homeView')">← Назад на главную</button>
+<div class="panel">
+<div class="p-head">🏆 Полный рейтинг игроков GZHTV.org</div>
+<div id="fullRankList"></div>
+</div>
+</div>
+
 <!-- СТРАНИЦА ПРОФИЛЯ В СТИЛЕ HLTV -->
 <div id="profileView">
-<button class="back-btn" onclick="goHome()">← Назад к порталу</button>
+<button class="back-btn" onclick="showTab('homeView')">← Назад на главную</button>
 <div class="panel">
 <div class="hltv-hero">
-<!-- Силуэт игрока как на HLTV -->
 <div class="silhouette">
 <svg viewBox="0 0 200 210" width="170" height="185">
 <defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#111417"/><stop offset="100%" stop-color="#090b0d"/></linearGradient></defs>
@@ -145,6 +157,3 @@ nav a:hover{color:var(--acc)}
 </svg>
 </div>
 <div class="hero-info">
-<div class="hero-nick"><svg style="width:26px;height:18px;border-radius:2px" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span id="pNick"></span></div>
-<div class="hero-sub">Россия • Command & Conquer: Generals Zero Hour</div>
-<div class="info-rows">
