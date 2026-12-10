@@ -19,13 +19,13 @@ nav a:hover{color:var(--acc)}
 .socials{display:flex;gap:10px}
 .s-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;text-decoration:none}
 .tg{background:#229ED9}.ds{background:#5865F2}
-.s-btn svg{width:15px;height:15px;fill:currentColor}
 .container{max-width:1200px;margin:20px auto;padding:0 15px;display:grid;grid-template-columns:260px 1fr 280px;gap:15px}
 @media(max-width:900px){.container{grid-template-columns:1fr}nav{display:none}}
 .panel{background:var(--panel);border:1px solid var(--brd);border-radius:4px;margin-bottom:15px;overflow:hidden}
 .p-head{background:#1e2328;padding:10px 12px;font-weight:700;text-transform:uppercase;font-size:12px;color:var(--mut);border-bottom:1px solid var(--brd)}
 .r-item{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--brd)}
 .r-item:last-child{border-bottom:none}
+.clk{cursor:pointer;transition:.15s}.clk:hover{background:var(--hover);color:var(--acc)}
 .p-left{display:flex;align-items:center;gap:7px}
 .r-num{color:var(--gold);font-weight:700;min-width:22px}
 .flag{width:18px;height:12px;border-radius:2px;border:1px solid #475569;flex-shrink:0}
@@ -33,30 +33,33 @@ nav a:hover{color:var(--acc)}
 .n-feat{background:linear-gradient(135deg,#1e293b,#0f172a);padding:25px 20px;border-bottom:1px solid var(--brd)}
 .n-tag{background:#10b981;color:#fff;font-size:11px;padding:3px 7px;border-radius:2px;font-weight:700}
 .n-feat h2{margin:10px 0 6px;font-size:22px;color:#fff}
-.n-post{padding:14px 15px;border-bottom:1px solid var(--brd)}
-.n-post:last-child{border-bottom:none}
-.n-post:hover{background:var(--hover)}
+.n-post{padding:14px 15px;border-bottom:1px solid var(--brd)}.n-post:last-child{border-bottom:none}.n-post:hover{background:var(--hover)}
 .n-top{display:flex;justify-content:space-between;margin-bottom:6px}
-.n-title{font-weight:700;color:#fff}
-.n-text{line-height:1.45;font-size:13px}
-.n-date{color:var(--mut);font-size:12px}
-.m-item{padding:10px 12px;border-bottom:1px solid var(--brd)}
-.m-item:last-child{border-bottom:none}
+.n-title{font-weight:700;color:#fff}.n-text{line-height:1.45;font-size:13px}.n-date{color:var(--mut);font-size:12px}
+.m-item{padding:10px 12px;border-bottom:1px solid var(--brd)}.m-item:last-child{border-bottom:none}
 .m-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:6px}
 .m-team{display:flex;justify-content:space-between;font-weight:600;margin-bottom:2px}
 .win{color:#22c55e;font-weight:700}.lose{color:var(--mut)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;z-index:100;padding:15px}
+.modal.open{display:flex}
+.m-box{background:var(--panel);border:1px solid var(--acc);border-radius:6px;width:100%;max-width:400px;overflow:hidden}
+.m-head{background:#14171a;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brd)}
+.m-close{background:none;border:none;color:var(--mut);font-size:22px;cursor:pointer}.m-close:hover{color:#fff}
+.m-body{padding:16px}
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.s-card{background:#1e2328;padding:10px;border-radius:4px;border:1px solid var(--brd)}
+.s-lbl{font-size:11px;color:var(--mut);text-transform:uppercase}.s-val{font-size:15px;font-weight:700;color:#fff;margin-top:2px}
 </style>
 </head>
 <body>
-
 <header>
 <div class="h-left">
 <a href="#" class="logo"><img src="favicon.jpg" alt="GZHTV">GZH<span>TV</span>.org</a>
 <nav><a href="#news">Новости</a><a href="#matches">Матчи</a><a href="#results">Результаты</a><a href="#ranking">Рейтинг</a></nav>
 </div>
 <div class="socials">
-<a href="#" class="s-btn tg"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.75 3.99-1.74 6.65-2.89 7.99-3.45 3.81-1.58 4.6-1.86 5.12-1.87.11 0 .37.03.54.17.14.11.18.26.2.37.01.08.03.29.01.44z"/></svg>Telegram</a>
-<a href="#" class="s-btn ds"><svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Discord</a>
+<a href="#" class="s-btn tg">Telegram</a>
+<a href="#" class="s-btn ds">Discord</a>
 </div>
 </header>
 
@@ -64,13 +67,12 @@ nav a:hover{color:var(--acc)}
 <aside>
 <div class="panel" id="ranking">
 <div class="p-head">🏆 Топ-5 игроков</div>
-<div class="r-item"><div class="p-left"><span class="r-num">#1</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
-<div class="r-item"><div class="p-left"><span class="r-num">#2</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
-<div class="r-item"><div class="p-left"><span class="r-num">#3</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></div>
-<div class="r-item"><div class="p-left"><span class="r-num">#4</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>w1sp</strong></div></div>
-<div class="r-item"><div class="p-left"><span class="r-num">#5</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>ALTf4</strong></div></div>
+<div class="r-item clk" onclick="openP('at0m')"><div class="p-left"><span class="r-num">#1</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
+<div class="r-item clk" onclick="openP('loki4')"><div class="p-left"><span class="r-num">#2</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
+<div class="r-item clk" onclick="openP('AHOTIK')"><div class="p-left"><span class="r-num">#3</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></div>
+<div class="r-item clk" onclick="openP('w1sp')"><div class="p-left"><span class="r-num">#4</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>w1sp</strong></div></div>
+<div class="r-item clk" onclick="openP('ALTf4')"><div class="p-left"><span class="r-num">#5</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>ALTf4</strong></div></div>
 </div>
-
 <div class="panel">
 <div class="p-head">📅 Турниры</div>
 <div class="r-item"><span>GZH Starter League Season 1</span><span class="n-date">Приз: 100 руб.</span></div>
@@ -100,22 +102,56 @@ nav a:hover{color:var(--acc)}
 <div class="panel" id="matches">
 <div class="p-head">⚔️ Предстоящие матчи</div>
 <div class="m-item">
-<div class="m-meta"><span>Скоро (BO7)</span><span>Starter League S1</span></div>
-<div class="m-team"><span>AHOTIK</span><span>-</span></div>
-<div class="m-team"><span>ALTf4</span><span>-</span></div>
+<div class="m-meta"><span>Скоро</span><span>Starter League S1</span></div>
+<div class="m-team clk" onclick="openP('AHOTIK')"><span>AHOTIK</span><span>-</span></div>
+<div class="m-team clk" onclick="openP('ALTf4')"><span>ALTf4</span><span>-</span></div>
 </div>
 </div>
-
 <div class="panel" id="results">
 <div class="p-head">📊 Завершённые матчи</div>
 <div class="m-item">
 <div class="m-meta"><span>Завершен</span><span>Starter League S1</span></div>
-<div class="m-team"><span>at0m</span><span class="win">5</span></div>
-<div class="m-team"><span>w1sp</span><span class="lose">1</span></div>
+<div class="m-team clk" onclick="openP('at0m')"><span>at0m</span><span class="win">5</span></div>
+<div class="m-team clk" onclick="openP('w1sp')"><span>w1sp</span><span class="lose">1</span></div>
 </div>
 </div>
 </aside>
 </div>
 
+<div class="modal" id="pModal" onclick="if(event.target===this)this.classList.remove('open')">
+<div class="m-box">
+<div class="m-head"><strong id="mName" style="font-size:18px"></strong><button class="m-close" onclick="document.getElementById('pModal').classList.remove('open')">×</button></div>
+<div class="m-body">
+<div class="s-grid">
+<div class="s-card"><div class="s-lbl">Рейтинг</div><div class="s-val" id="mRank"></div></div>
+<div class="s-card"><div class="s-lbl">Очки</div><div class="s-val" id="mPts"></div></div>
+<div class="s-card"><div class="s-lbl">Фракция</div><div class="s-val" id="mFac"></div></div>
+<div class="s-card"><div class="s-lbl">Матчи</div><div class="s-val" id="mRec"></div></div>
+</div>
+<div class="s-lbl">История матчей</div>
+<div id="mHist" style="margin-top:6px;background:#1e2328;padding:10px;border-radius:4px;font-size:13px"></div>
+</div>
+</div>
+</div>
+
+<script>
+const db={
+at0m:{r:'#1',p:'10',f:'Random',m:'1 - 0 (5:1)',h:'✅ Победа над w1sp (5:1) — Starter League S1'},
+loki4:{r:'#2',p:'0',f:'Random',m:'0 - 0',h:'Ожидает матчей в Starter League S1'},
+AHOTIK:{r:'#3',p:'0',f:'Random',m:'0 - 0',h:'⏳ Следующий матч против ALTf4'},
+w1sp:{r:'#4',p:'0',f:'Random',m:'0 - 1 (1:5)',h:'❌ Поражение от at0m (1:5) — Starter League S1'},
+ALTf4:{r:'#5',p:'0',f:'Random',m:'0 - 0',h:'⏳ Следующий матч против AHOTIK'}
+};
+function openP(n){
+const d=db[n];
+document.getElementById('mName').textContent='🇷🇺 '+n;
+document.getElementById('mRank').textContent=d.r;
+document.getElementById('mPts').textContent=d.p;
+document.getElementById('mFac').textContent=d.f;
+document.getElementById('mRec').textContent=d.m;
+document.getElementById('mHist').textContent=d.h;
+document.getElementById('pModal').classList.add('open');
+}
+</script>
 </body>
 </html>
