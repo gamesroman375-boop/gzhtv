@@ -11,20 +11,20 @@
 body{background:var(--bg);color:var(--txt);font-size:14px}
 header{background:#14171a;border-bottom:2px solid var(--acc);padding:0 20px;height:55px;display:flex;align-items:center;justify-content:space-between}
 .h-left{display:flex;align-items:center}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#fff;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#fff;text-decoration:none;cursor:pointer}
 .logo img{width:32px;height:32px;border-radius:4px;object-fit:cover}
 .logo span{color:var(--acc)}
-nav a{color:var(--txt);text-decoration:none;margin-left:20px;font-weight:600}
+nav a{color:var(--txt);text-decoration:none;margin-left:20px;font-weight:600;cursor:pointer}
 nav a:hover{color:var(--acc)}
 .socials{display:flex;gap:10px}
 .s-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;text-decoration:none}
 .tg{background:#229ED9}.ds{background:#5865F2}
-.container{max-width:1200px;margin:20px auto;padding:0 15px;display:grid;grid-template-columns:260px 1fr 280px;gap:15px}
-@media(max-width:900px){.container{grid-template-columns:1fr}nav{display:none}}
+.wrap{max-width:1200px;margin:20px auto;padding:0 15px}
+.grid3{display:grid;grid-template-columns:260px 1fr 280px;gap:15px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}nav{display:none}}
 .panel{background:var(--panel);border:1px solid var(--brd);border-radius:4px;margin-bottom:15px;overflow:hidden}
 .p-head{background:#1e2328;padding:10px 12px;font-weight:700;text-transform:uppercase;font-size:12px;color:var(--mut);border-bottom:1px solid var(--brd)}
-.r-item{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--brd)}
-.r-item:last-child{border-bottom:none}
+.r-item{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--brd)}.r-item:last-child{border-bottom:none}
 .clk{cursor:pointer;transition:.15s}.clk:hover{background:var(--hover);color:var(--acc)}
 .p-left{display:flex;align-items:center;gap:7px}
 .r-num{color:var(--gold);font-weight:700;min-width:22px}
@@ -40,22 +40,33 @@ nav a:hover{color:var(--acc)}
 .m-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:6px}
 .m-team{display:flex;justify-content:space-between;font-weight:600;margin-bottom:2px}
 .win{color:#22c55e;font-weight:700}.lose{color:var(--mut)}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;z-index:100;padding:15px}
-.modal.open{display:flex}
-.m-box{background:var(--panel);border:1px solid var(--acc);border-radius:6px;width:100%;max-width:400px;overflow:hidden}
-.m-head{background:#14171a;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brd)}
-.m-close{background:none;border:none;color:var(--mut);font-size:22px;cursor:pointer}.m-close:hover{color:#fff}
-.m-body{padding:16px}
-.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.s-card{background:#1e2328;padding:10px;border-radius:4px;border:1px solid var(--brd)}
-.s-lbl{font-size:11px;color:var(--mut);text-transform:uppercase}.s-val{font-size:15px;font-weight:700;color:#fff;margin-top:2px}
+/* HLTV Профиль */
+#profileView{display:none}
+.back-btn{background:#2f353d;color:#fff;border:1px solid var(--brd);padding:7px 14px;border-radius:4px;cursor:pointer;font-weight:600;margin-bottom:15px}
+.back-btn:hover{background:var(--acc)}
+.hltv-hero{display:flex;gap:24px;background:linear-gradient(180deg,#2c333c,#1e2328);padding:20px 24px 0;border-bottom:1px solid var(--brd);align-items:flex-end;flex-wrap:wrap}
+.silhouette{width:170px;height:185px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center}
+.hero-info{flex:1;padding-bottom:20px;min-width:240px}
+.hero-nick{font-size:32px;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px}
+.hero-sub{color:var(--mut);margin:4px 0 14px;font-size:13px}
+.info-rows{border-top:1px solid var(--brd)}
+.i-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--brd);font-size:13px}
+.i-lbl{color:var(--mut);font-weight:600}.i-val{color:#fff;font-weight:700}
+.trophies{display:flex;gap:8px;padding:12px 24px;background:#191d22;border-bottom:1px solid var(--brd);align-items:center;flex-wrap:wrap}
+.trophy-badge{background:#252a30;border:1px solid var(--gold);color:var(--gold);padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700}
+.no-trophy{color:var(--mut);font-size:12px}
+.hltv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px}
+@media(max-width:700px){.hltv-stats{grid-template-columns:1fr 1fr}}
+.st-box{background:#1b1f23;border:1px solid var(--brd);border-radius:4px;padding:14px;text-align:center}
+.st-num{font-size:24px;font-weight:800;color:#fff}.st-num.green{color:#22c55e}
+.st-name{font-size:11px;color:var(--mut);text-transform:uppercase;margin-top:4px;letter-spacing:.5px}
 </style>
 </head>
 <body>
 <header>
 <div class="h-left">
-<a href="#" class="logo"><img src="favicon.jpg" alt="GZHTV">GZH<span>TV</span>.org</a>
-<nav><a href="#news">Новости</a><a href="#matches">Матчи</a><a href="#results">Результаты</a><a href="#ranking">Рейтинг</a></nav>
+<a class="logo" onclick="goHome()"><img src="favicon.jpg" alt="GZHTV">GZH<span>TV</span>.org</a>
+<nav><a onclick="goHome()">Новости</a><a onclick="goHome()">Матчи</a><a onclick="goHome()">Результаты</a><a onclick="goHome()">Рейтинг</a></nav>
 </div>
 <div class="socials">
 <a href="#" class="s-btn tg">Telegram</a>
@@ -63,9 +74,11 @@ nav a:hover{color:var(--acc)}
 </div>
 </header>
 
-<div class="container">
+<div class="wrap">
+<!-- ГЛАВНАЯ СТРАНИЦА -->
+<div class="grid3" id="homeView">
 <aside>
-<div class="panel" id="ranking">
+<div class="panel">
 <div class="p-head">🏆 Топ-5 игроков</div>
 <div class="r-item clk" onclick="openP('at0m')"><div class="p-left"><span class="r-num">#1</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
 <div class="r-item clk" onclick="openP('loki4')"><div class="p-left"><span class="r-num">#2</span><svg class="flag" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
@@ -80,7 +93,7 @@ nav a:hover{color:var(--acc)}
 </aside>
 
 <main>
-<div class="panel" id="news">
+<div class="panel">
 <div class="n-feat">
 <span class="n-tag">LIVE EVENT</span>
 <h2>GZH Starter League Season 1 start!</h2>
@@ -99,7 +112,7 @@ nav a:hover{color:var(--acc)}
 </main>
 
 <aside>
-<div class="panel" id="matches">
+<div class="panel">
 <div class="p-head">⚔️ Предстоящие матчи</div>
 <div class="m-item">
 <div class="m-meta"><span>Скоро</span><span>Starter League S1</span></div>
@@ -107,7 +120,7 @@ nav a:hover{color:var(--acc)}
 <div class="m-team clk" onclick="openP('ALTf4')"><span>ALTf4</span><span>-</span></div>
 </div>
 </div>
-<div class="panel" id="results">
+<div class="panel">
 <div class="p-head">📊 Завершённые матчи</div>
 <div class="m-item">
 <div class="m-meta"><span>Завершен</span><span>Starter League S1</span></div>
@@ -118,40 +131,20 @@ nav a:hover{color:var(--acc)}
 </aside>
 </div>
 
-<div class="modal" id="pModal" onclick="if(event.target===this)this.classList.remove('open')">
-<div class="m-box">
-<div class="m-head"><strong id="mName" style="font-size:18px"></strong><button class="m-close" onclick="document.getElementById('pModal').classList.remove('open')">×</button></div>
-<div class="m-body">
-<div class="s-grid">
-<div class="s-card"><div class="s-lbl">Рейтинг</div><div class="s-val" id="mRank"></div></div>
-<div class="s-card"><div class="s-lbl">Очки</div><div class="s-val" id="mPts"></div></div>
-<div class="s-card"><div class="s-lbl">Фракция</div><div class="s-val" id="mFac"></div></div>
-<div class="s-card"><div class="s-lbl">Матчи</div><div class="s-val" id="mRec"></div></div>
+<!-- СТРАНИЦА ПРОФИЛЯ В СТИЛЕ HLTV -->
+<div id="profileView">
+<button class="back-btn" onclick="goHome()">← Назад к порталу</button>
+<div class="panel">
+<div class="hltv-hero">
+<!-- Силуэт игрока как на HLTV -->
+<div class="silhouette">
+<svg viewBox="0 0 200 210" width="170" height="185">
+<defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#111417"/><stop offset="100%" stop-color="#090b0d"/></linearGradient></defs>
+<circle cx="100" cy="62" r="36" fill="url(#sil)"/>
+<path d="M28 210 C28 148, 60 116, 100 116 C140 116, 172 148, 172 210 Z" fill="url(#sil)"/>
+</svg>
 </div>
-<div class="s-lbl">История матчей</div>
-<div id="mHist" style="margin-top:6px;background:#1e2328;padding:10px;border-radius:4px;font-size:13px"></div>
-</div>
-</div>
-</div>
-
-<script>
-const db={
-at0m:{r:'#1',p:'10',f:'Random',m:'1 - 0 (5:1)',h:'✅ Победа над w1sp (5:1) — Starter League S1'},
-loki4:{r:'#2',p:'0',f:'Random',m:'0 - 0',h:'Ожидает матчей в Starter League S1'},
-AHOTIK:{r:'#3',p:'0',f:'Random',m:'0 - 0',h:'⏳ Следующий матч против ALTf4'},
-w1sp:{r:'#4',p:'0',f:'Random',m:'0 - 1 (1:5)',h:'❌ Поражение от at0m (1:5) — Starter League S1'},
-ALTf4:{r:'#5',p:'0',f:'Random',m:'0 - 0',h:'⏳ Следующий матч против AHOTIK'}
-};
-function openP(n){
-const d=db[n];
-document.getElementById('mName').textContent='🇷🇺 '+n;
-document.getElementById('mRank').textContent=d.r;
-document.getElementById('mPts').textContent=d.p;
-document.getElementById('mFac').textContent=d.f;
-document.getElementById('mRec').textContent=d.m;
-document.getElementById('mHist').textContent=d.h;
-document.getElementById('pModal').classList.add('open');
-}
-</script>
-</body>
-</html>
+<div class="hero-info">
+<div class="hero-nick"><svg style="width:26px;height:18px;border-radius:2px" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span id="pNick"></span></div>
+<div class="hero-sub">Россия • Command & Conquer: Generals Zero Hour</div>
+<div class="info-rows">
