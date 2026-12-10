@@ -64,5 +64,9 @@ nav a:hover{color:var(--acc)}
 @media(max-width:650px){.u-grid{grid-template-columns:1fr 1fr}}
 .u-card{background:#1b1f23;border:1px solid var(--brd);border-radius:4px;padding:12px;text-align:center;transition:.15s}
 .u-card:hover{background:var(--hov);border-color:var(--acc)}
+.lang-sw{display:flex;align-items:center;gap:4px;margin-right:8px}
+.l-btn{background:#252a30;color:var(--mut);border:1px solid var(--brd);padding:5px 8px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;transition:.15s}
+.l-btn:hover{color:#fff;border-color:var(--acc)}
+.l-btn.act{background:var(--acc);color:#fff;border-color:var(--acc)}
 
 
