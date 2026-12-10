@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>GZHTV.org — Портал киберспорта Generals: Zero Hour</title>
+<title>GZHTV.org — Generals: Zero Hour Esports Portal</title>
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
 <style>
 :root{--bg:#1b1f23;--pnl:#252a30;--hov:#2f353d;--acc:#3b82f6;--gld:#eab308;--txt:#e2e8f0;--mut:#94a3b8;--brd:#333942}
@@ -57,8 +57,8 @@ nav a:hover{color:var(--acc)}
 <body>
 <header>
 <div class="hl">
-<div class="logo" onclick="tab('hv')"><img src="favicon.jpg" alt="">GZH<span>TV</span>.org</div>
-<nav><a onclick="tab('hv')">Новости</a><a onclick="tab('hv')">Матчи</a><a onclick="tab('hv')">Результаты</a><a onclick="tab('rv')">Рейтинг</a></nav>
+<div class="logo" id="logoBtn"><img src="favicon.jpg" alt="">GZH<span>TV</span>.org</div>
+<nav><a id="navNews">News</a><a id="navMatches">Matches</a><a id="navResults">Results</a><a id="navRank">Ranking</a></nav>
 </div>
 <div class="soc"><a href="#" class="sb tg">Telegram</a><a href="#" class="sb ds">Discord</a></div>
 </header>
@@ -67,53 +67,53 @@ nav a:hover{color:var(--acc)}
 <div class="g3" id="hv">
 <aside>
 <div class="pnl">
-<div class="ph" style="display:flex;justify-content:space-between"><span>🏆 Топ-5 игроков</span><span class="clk" onclick="tab('rv')" style="color:var(--acc);font-size:11px">Весь список →</span></div>
-<div class="ri clk" onclick="op('at0m')"><div class="pl"><span class="rn">#1</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
-<div class="ri clk" onclick="op('loki4')"><div class="pl"><span class="rn">#2</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
-<div class="ri clk" onclick="op('AHOTIK')"><div class="pl"><span class="rn">#3</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></div>
-<div class="ri clk" onclick="op('w1sp')"><div class="pl"><span class="rn">#4</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>w1sp</strong></div></div>
-<div class="ri clk" onclick="op('ALTf4')"><div class="pl"><span class="rn">#5</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>ALTf4</strong></div></div>
+<div class="ph" style="display:flex;justify-content:space-between"><span>🏆 Top 5 Players</span><span class="clk" id="fullListBtn" style="color:var(--acc);font-size:11px">Full list →</span></div>
+<div class="ri clk" data-player="at0m"><div class="pl"><span class="rn">#1</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
+<div class="ri clk" data-player="loki4"><div class="pl"><span class="rn">#2</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
+<div class="ri clk" data-player="AHOTIK"><div class="pl"><span class="rn">#3</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></div>
+<div class="ri clk" data-player="w1sp"><div class="pl"><span class="rn">#4</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>w1sp</strong></div></div>
+<div class="ri clk" data-player="ALTf4"><div class="pl"><span class="rn">#5</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>ALTf4</strong></div></div>
 </div>
-<div class="pnl"><div class="ph">📅 Турниры</div><div class="ri"><span>GZH Starter League Season 1</span><span class="pts">Приз: 100 руб.</span></div></div>
+<div class="pnl"><div class="ph">📅 Events</div><div class="ri"><span>GZH Starter League Season 1</span><span class="pts">Prize: 100 RUB</span></div></div>
 </aside>
 
 <main>
 <div class="pnl">
-<div class="nf"><span class="nt">LIVE EVENT</span><h2>GZH Starter League Season 1 start!</h2><p style="color:var(--mut)">Command & Conquer: Generals Zero Hour • Призовой фонд: 100 руб.</p></div>
-<div class="ph">Последние новости</div>
-<div class="np"><div class="ntp"><strong>Match Result: at0m vs w1sp</strong><span class="pts">6 декабря</span></div><p style="font-size:13px;line-height:1.45">The first match of the GZH Starter League ended in a victory for at0m! w1sp managed to take one map and put up a decent performance, but in the end, at0m proved to be the stronger player!</p></div>
-<div class="np"><div class="ntp"><strong>GZH Starter League season 1</strong><span class="pts">6 декабря</span></div><p style="font-size:13px;line-height:1.45">It’s beginning! Four players will compete for the championship and for second place in the player rankings!</p></div>
+<div class="nf"><span class="nt">LIVE EVENT</span><h2>GZH Starter League Season 1 start!</h2><p style="color:var(--mut)">Command & Conquer: Generals Zero Hour • Prize pool: 100 RUB</p></div>
+<div class="ph">Latest News</div>
+<div class="np"><div class="ntp"><strong>Match Result: at0m vs w1sp</strong><span class="pts">Dec 6</span></div><p style="font-size:13px;line-height:1.45">The first match of the GZH Starter League ended in a victory for at0m! w1sp managed to take one map and put up a decent performance, but in the end, at0m proved to be the stronger player!</p></div>
+<div class="np"><div class="ntp"><strong>GZH Starter League season 1</strong><span class="pts">Dec 6</span></div><p style="font-size:13px;line-height:1.45">It’s beginning! Four players will compete for the championship and for second place in the player rankings!</p></div>
 </div>
 </main>
 
 <aside>
-<div class="pnl"><div class="ph">⚔️ Предстоящие матчи</div><div class="mi"><div class="mm"><span>Скоро</span><span>Starter League S1</span></div><div class="mt clk" onclick="op('AHOTIK')"><span>AHOTIK</span><span>-</span></div><div class="mt clk" onclick="op('ALTf4')"><span>ALTf4</span><span>-</span></div></div></div>
-<div class="pnl"><div class="ph">📊 Завершённые матчи</div><div class="mi"><div class="mm"><span>Завершен</span><span>Starter League S1</span></div><div class="mt clk" onclick="op('at0m')"><span>at0m</span><span class="win">5</span></div><div class="mt clk" onclick="op('w1sp')"><span>w1sp</span><span class="los">1</span></div></div></div>
+<div class="pnl"><div class="ph">⚔️ Upcoming Matches</div><div class="mi"><div class="mm"><span>Soon</span><span>Starter League S1</span></div><div class="mt clk" data-player="AHOTIK"><span>AHOTIK</span><span>-</span></div><div class="mt clk" data-player="ALTf4"><span>ALTf4</span><span>-</span></div></div></div>
+<div class="pnl"><div class="ph">📊 Recent Results</div><div class="mi"><div class="mm"><span>Finished</span><span>Starter League S1</span></div><div class="mt clk" data-player="at0m"><span>at0m</span><span class="win">5</span></div><div class="mt clk" data-player="w1sp"><span>w1sp</span><span class="los">1</span></div></div></div>
 </aside>
 </div>
 
-<div id="rv"><button class="bb" onclick="tab('hv')">← Назад на главную</button><div class="pnl"><div class="ph">🏆 Полный рейтинг игроков GZHTV.org</div><div id="frl"></div></div></div>
+<div id="rv"><button class="bb" id="backFromRank">← Back to home</button><div class="pnl"><div class="ph">🏆 Full Player Ranking — GZHTV.org</div><div id="frl"></div></div></div>
 
 <div id="pv">
-<button class="bb" onclick="tab('hv')">← Назад на главную</button>
+<button class="bb" id="backFromProf">← Back to home</button>
 <div class="pnl">
 <div class="hh">
 <svg viewBox="0 0 200 210" width="160" height="175"><circle cx="100" cy="62" r="36" fill="#0d1013"/><path d="M28 210 C28 148, 60 116, 100 116 C140 116, 172 148, 172 210 Z" fill="#0d1013"/></svg>
 <div class="hi">
 <div class="hn"><svg style="width:26px;height:18px;border-radius:2px" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span id="pn"></span></div>
-<div class="hs">Россия • Command & Conquer: Generals Zero Hour</div>
-<div class="ir"><span style="color:var(--mut)">Мировой рейтинг (GZH)</span><strong id="pr"></strong></div>
-<div class="ir"><span style="color:var(--mut)">Рейтинговые очки</span><strong id="pp"></strong></div>
-<div class="ir"><span style="color:var(--mut)">Любимый генерал</span><strong id="pg"></strong></div>
+<div class="hs">Russia • Command & Conquer: Generals Zero Hour</div>
+<div class="ir"><span style="color:var(--mut)">World Ranking (GZH)</span><strong id="pr"></strong></div>
+<div class="ir"><span style="color:var(--mut)">Ranking Points</span><strong id="pp"></strong></div>
+<div class="ir"><span style="color:var(--mut)">Favorite General</span><strong id="pg"></strong></div>
 </div>
 </div>
-<div class="tr">🏆 Трофеев: 0</div>
+<div class="tr">🏆 Trophies: 0</div>
 <div class="hst">
-<div class="sbx"><div class="snm" id="prt"></div><div class="snl">Рейтинг</div></div>
-<div class="sbx"><div class="snm" id="pw"></div><div class="snl">Винрейт</div></div>
-<div class="sbx"><div class="snm" id="pm"></div><div class="snl">Матчи</div></div>
+<div class="sbx"><div class="snm" id="prt"></div><div class="snl">Rating</div></div>
+<div class="sbx"><div class="snm" id="pw"></div><div class="snl">Winrate</div></div>
+<div class="sbx"><div class="snm" id="pm"></div><div class="snl">Matches</div></div>
 </div>
-<div class="ph">📋 История и расписание матчей</div>
+<div class="ph">📋 Match History & Schedule</div>
 <div id="phist"></div>
 </div>
 </div>
@@ -124,4 +124,5 @@ const ord=['at0m','loki4','AHOTIK','w1sp','ALTf4','milan83'];
 const db={
 at0m:{r:'#1',p:'10 pts',g:'Random',rt:'5',w:'100%',m:'1 (1 / 0)',h:[{s:'W',o:'w1sp',sc:'5 : 1',e:'GZH Starter League Season 1'}]},
 loki4:{r:'#2',p:'0 pts',g:'Random',rt:'0',w:'0%',m:'0',h:[]},
-AHOTIK:{r:'#3',p:'0 pts',g:'Random',rt:'0',w:'0%',m:'0',h:[{s:'U',o:'ALTf4',sc:'Скоро',e:'GZH Starter League Season 1'}]},
+AHOTIK:{r:'#3',p:'0 pts',g:'Random',rt:'0',w:'0%',m:'0',h:[{s:'U',o:'ALTf4',sc:'Soon',e:'GZH Starter League Season 1'}]},
+w1sp:{r:'#4',p:'0 pts',g:'Random',rt:'1',w:'0%',m:'1 (0 / 1)',h:[{s:'L',o:'at0m',sc:'1 : 5',e:'GZH Starter League Season 1'}]},
