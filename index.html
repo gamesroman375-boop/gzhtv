@@ -52,13 +52,15 @@ nav a:hover{color:var(--acc)}
 .sbx{background:#1b1f23;border:1px solid var(--brd);border-radius:4px;padding:14px;text-align:center}
 .snm{font-size:24px;font-weight:800;color:#fff}
 .snl{font-size:11px;color:var(--mut);text-transform:uppercase;margin-top:4px}
+.rmeta{display:flex;gap:14px;font-size:12px;color:var(--mut)}
+.rmeta b{color:#fff}
 </style>
 </head>
 <body>
 <header>
 <div class="hl">
-<div class="logo" id="logoBtn"><img src="favicon.jpg" alt="">GZH<span>TV</span>.org</div>
-<nav><a id="navNews">News</a><a id="navMatches">Matches</a><a id="navResults">Results</a><a id="navRank">Ranking</a></nav>
+<div class="logo" data-tab="hv"><img src="favicon.jpg" alt="">GZH<span>TV</span>.org</div>
+<nav><a data-tab="hv">News</a><a data-tab="hv">Matches</a><a data-tab="hv">Results</a><a data-tab="rv">Ranking</a></nav>
 </div>
 <div class="soc"><a href="#" class="sb tg">Telegram</a><a href="#" class="sb ds">Discord</a></div>
 </header>
@@ -67,7 +69,7 @@ nav a:hover{color:var(--acc)}
 <div class="g3" id="hv">
 <aside>
 <div class="pnl">
-<div class="ph" style="display:flex;justify-content:space-between"><span>🏆 Top 5 Players</span><span class="clk" id="fullListBtn" style="color:var(--acc);font-size:11px">Full list →</span></div>
+<div class="ph" style="display:flex;justify-content:space-between"><span>🏆 Top 5 Players</span><span class="clk" data-tab="rv" style="color:var(--acc);font-size:11px">Full list →</span></div>
 <div class="ri clk" data-player="at0m"><div class="pl"><span class="rn">#1</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>at0m</strong></div><span class="pts">(10)</span></div>
 <div class="ri clk" data-player="loki4"><div class="pl"><span class="rn">#2</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>loki4</strong></div></div>
 <div class="ri clk" data-player="AHOTIK"><div class="pl"><span class="rn">#3</span><svg class="flg" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><strong>AHOTIK</strong></div></div>
@@ -92,37 +94,22 @@ nav a:hover{color:var(--acc)}
 </aside>
 </div>
 
-<div id="rv"><button class="bb" id="backFromRank">← Back to home</button><div class="pnl"><div class="ph">🏆 Full Player Ranking — GZHTV.org</div><div id="frl"></div></div></div>
+<div id="rv">
+<button class="bb" data-tab="hv">← Back to home</button>
+<div class="pnl">
+<div class="ph">🏆 Full Player Ranking — GZHTV.org</div>
+<div class="ri clk" data-player="at0m"><div class="pl"><span class="rn">#1</span><strong>at0m</strong></div><div class="rmeta"><span>Rating: <b>5</b></span><span>Winrate: <b>100%</b></span><span>Points: <b style="color:var(--gld)">10 pts</b></span></div></div>
+<div class="ri clk" data-player="loki4"><div class="pl"><span class="rn">#2</span><strong>loki4</strong></div><div class="rmeta"><span>Rating: <b>0</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
+<div class="ri clk" data-player="AHOTIK"><div class="pl"><span class="rn">#3</span><strong>AHOTIK</strong></div><div class="rmeta"><span>Rating: <b>0</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
+<div class="ri clk" data-player="w1sp"><div class="pl"><span class="rn">#4</span><strong>w1sp</strong></div><div class="rmeta"><span>Rating: <b>1</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
+<div class="ri clk" data-player="ALTf4"><div class="pl"><span class="rn">#5</span><strong>ALTf4</strong></div><div class="rmeta"><span>Rating: <b>0</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
+<div class="ri clk" data-player="milan83"><div class="pl"><span class="rn">#6</span><strong>milan83</strong></div><div class="rmeta"><span>Rating: <b>0</b></span><span>Winrate: <b>0%</b></span><span>Points: <b style="color:var(--gld)">0 pts</b></span></div></div>
+</div>
+</div>
 
 <div id="pv">
-<button class="bb" id="backFromProf">← Back to home</button>
+<button class="bb" data-tab="hv">← Back to home</button>
 <div class="pnl">
 <div class="hh">
 <svg viewBox="0 0 200 210" width="160" height="175"><circle cx="100" cy="62" r="36" fill="#0d1013"/><path d="M28 210 C28 148, 60 116, 100 116 C140 116, 172 148, 172 210 Z" fill="#0d1013"/></svg>
 <div class="hi">
-<div class="hn"><svg style="width:26px;height:18px;border-radius:2px" viewBox="0 0 9 6"><rect fill="#fff" width="9" height="2"/><rect fill="#0039a6" y="2" width="9" height="2"/><rect fill="#d52b1e" y="4" width="9" height="2"/></svg><span id="pn"></span></div>
-<div class="hs">Russia • Command & Conquer: Generals Zero Hour</div>
-<div class="ir"><span style="color:var(--mut)">World Ranking (GZH)</span><strong id="pr"></strong></div>
-<div class="ir"><span style="color:var(--mut)">Ranking Points</span><strong id="pp"></strong></div>
-<div class="ir"><span style="color:var(--mut)">Favorite General</span><strong id="pg"></strong></div>
-</div>
-</div>
-<div class="tr">🏆 Trophies: 0</div>
-<div class="hst">
-<div class="sbx"><div class="snm" id="prt"></div><div class="snl">Rating</div></div>
-<div class="sbx"><div class="snm" id="pw"></div><div class="snl">Winrate</div></div>
-<div class="sbx"><div class="snm" id="pm"></div><div class="snl">Matches</div></div>
-</div>
-<div class="ph">📋 Match History & Schedule</div>
-<div id="phist"></div>
-</div>
-</div>
-</div>
-
-<script>
-const ord=['at0m','loki4','AHOTIK','w1sp','ALTf4','milan83'];
-const db={
-at0m:{r:'#1',p:'10 pts',g:'Random',rt:'5',w:'100%',m:'1 (1 / 0)',h:[{s:'W',o:'w1sp',sc:'5 : 1',e:'GZH Starter League Season 1'}]},
-loki4:{r:'#2',p:'0 pts',g:'Random',rt:'0',w:'0%',m:'0',h:[]},
-AHOTIK:{r:'#3',p:'0 pts',g:'Random',rt:'0',w:'0%',m:'0',h:[{s:'U',o:'ALTf4',sc:'Soon',e:'GZH Starter League Season 1'}]},
-w1sp:{r:'#4',p:'0 pts',g:'Random',rt:'1',w:'0%',m:'1 (0 / 1)',h:[{s:'L',o:'at0m',sc:'1 : 5',e:'GZH Starter League Season 1'}]},
