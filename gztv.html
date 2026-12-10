@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZHTV.org — Портал киберспорта Generals: Zero Hour</title>
+    <!-- Ваша аватарка (файл должен называться favicon.jpg) -->
+    <link rel="icon" type="image/png" href="favicon.jpg">
+    <style>
+        :root {
+            --bg-main: #1b1f23;
+            --bg-panel: #252a30;
+            --bg-hover: #2f353d;
+            --accent: #3b82f6;
+            --accent-gold: #eab308;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #333942;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); font-size: 14px; }
+        
+        /* Шапка в стиле HLTV */
+        header {
+            background-color: #14171a;
+            border-bottom: 2px solid var(--accent);
+            padding: 0 20px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: bold; color: #fff; text-decoration: none; }
+        .logo img { width: 32px; height: 32px; border-radius: 4px; }
+        .logo span { color: var(--accent); }
+        nav a { color: var(--text-main); text-decoration: none; margin-left: 20px; font-weight: 600; transition: 0.2s; }
+        nav a:hover { color: var(--accent); }
+
+        /* Основная сетка из 3 колонок */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 260px 1fr 280px;
+            gap: 15px;
+        }
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+
+        .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 4px; margin-bottom: 15px; overflow: hidden; }
+        .panel-header { background: #1e2328; padding: 10px 12px; font-weight: bold; text-transform: uppercase; font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--border); letter-spacing: 0.5px; }
+
+        /* Левая колонка: Топ игроки и турниры */
+        .rank-item { display: flex; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+        .rank-item:last-child { border-bottom: none; }
+        .rank-num { color: var(--accent-gold); font-weight: bold; margin-right: 8px; }
+        .faction { font-size: 11px; padding: 2px 5px; border-radius: 3px; background: #333942; color: #cbd5e1; }
+
+        /* Центр: Новости */
+        .news-featured { position: relative; background: linear-gradient(135deg, #1e293b, #0f172a); padding: 25px 20px; border-bottom: 1px solid var(--border); }
+        .news-tag { background: var(--accent); color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 2px; font-weight: bold; }
+        .news-featured h2 { margin: 10px 0 6px; font-size: 20px; color: #fff; }
+        .news-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 15px; border-bottom: 1px solid var(--border); cursor: pointer; transition: 0.15s; }
+        .news-item:hover { background: var(--bg-hover); }
+        .news-date { color: var(--text-muted); font-size: 12px; }
+
+        /* Правая колонка: Матчи */
+        .match-item { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+        .match-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+        .live-badge { color: #ef4444; font-weight: bold; }
+        .match-teams { display: flex; justify-content: space-between; font-weight: 600; }
+        .score { color: var(--accent-gold); }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo">
+        <img src="favicon.png" alt="GZHTV">
+        GZH<span>TV</span>.org
+    </a>
+    <nav>
+        <a href="#news">Новости</a>
+        <a href="#matches">Матчи</a>
+        <a href="#results">Результаты</a>
+        <a href="#ranking">Рейтинг</a>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- ЛЕВАЯ КОЛОНКА -->
+    <aside>
+        <div class="panel">
+            <div class="panel-header">🏆 Топ-5 игроков (1v1)</div>
+            <div class="rank-item"><span><span class="rank-num">#1</span>ExCaL</span><span class="faction">GLA / USA</span></div>
+            <div class="rank-item"><span><span class="rank-num">#2</span>SiZe</span><span class="faction">Random</span></div>
+            <div class="rank-item"><span><span class="rank-num">#3</span>Marakar</span><span class="faction">China</span></div>
+            <div class="rank-item"><span><span class="rank-num">#4</span>Fargo</span><span class="faction">Air Force</span></div>
+            <div class="rank-item"><span><span class="rank-num">#5</span>StaZzz</span><span class="faction">Tox / Nuke</span></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">📅 Ближайшие турниры</div>
+            <div class="rank-item"><span>GZH Starter League</span><span class="news-date">Приз: $500</span></div>
+            <div class="rank-item"><span>World Series 2026</span><span class="news-date">Скоро</span></div>
+        </div>
+    </aside>
+
+    <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
+    <main>
+        <div class="panel" id="news">
+            <div class="news-featured">
+                <span class="news-tag">ГЛАВНОЕ</span>
+                <h2>Анонс GZH Starter League: регистрация на новый сезон открыта</h2>
+                <p style="color: var(--text-muted);">Крупнейший турнир по Command & Conquer: Generals Zero Hour возвращается с обновленным маппулом.</p>
+            </div>
+            <div class="panel-header">Последние новости</div>
+            <div class="news-item">
+                <span>Обновление патча сообщества 1.06 — список изменений баланса</span>
+                <span class="news-date">Сегодня</span>
+            </div>
+            <div class="news-item">
+                <span>Разбор финала: лучшие тактики за GLA Stealth на карте Tournament Desert</span>
+                <span class="news-date">Вчера</span>
+            </div>
+            <div class="news-item">
+                <span>Топ-10 лучших камбэков месяца в Zero Hour</span>
+                <span class="news-date">8 дек</span>
+            </div>
+            <div class="news-item">
+                <span>Гайд по настройке GenTool и Gentool Upload Mode для турниров</span>
+                <span class="news-date">5 дек</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- ПРАВАЯ КОЛОНКА -->
+    <aside>
+        <div class="panel" id="matches">
+            <div class="panel-header">⚔️ Матчи</div>
+            <div class="match-item">
+                <div class="match-meta"><span class="live-badge">● LIVE (BO5)</span><span>Starter League</span></div>
+                <div class="match-teams"><span>ExCaL</span><span class="score">2</span></div>
+                <div class="match-teams"><span>Marakar</span><span class="score">1</span></div>
+            </div>
+            <div class="match-item">
+                <div class="match-meta"><span>19:00 МСК (BO3)</span><span>Showmatch</span></div>
+                <div class="match-teams"><span>SiZe</span><span>-</span></div>
+                <div class="match-teams"><span>StaZzz</span><span>-</span></div>
+            </div>
+        </div>
+
+        <div class="panel" id="results">
+            <div class="panel-header">📊 Недавние результаты</div>
+            <div class="match-item">
+                <div class="match-meta"><span>Завершен (BO3)</span><span>1/4 финала</span></div>
+                <div class="match-teams"><span>Fargo</span><span class="score">2</span></div>
+                <div class="match-teams"><span>Dominator</span><span>0</span></div>
+            </div>
+        </div>
+    </aside>
+</div>
+
+</body>
+</html>
